@@ -1,0 +1,19 @@
+{
+  "mapprinter.grid.active": "Grid: §aenabled",
+  "mapprinter.grid.inactive": "Grid: §cdisabled",
+  "mapprinter.print.start": "§a[MapPrinter] Starting printing...",
+  "mapprinter.print.in_progress": "§c[MapPrinter] Printing is in progress...",
+  "mapprinter.print.clearing": "§c[MapPrinter] Clearing in progress...",
+  "mapprinter.print.finished": "§a[MapPrinter] Printing complete! Update your maps, lock them, then press B to clear everything!",
+  "mapprinter.print.cleared": "§a[MapPrinter] Build cleared!",
+  "mapprinter.preview.title": "MapPrinter preview",
+  "mapprinter.preview.mode": "Mode: %s",
+  "mapprinter.preview.dithering": "Floyd-Steinberg",
+  "mapprinter.preview.pixel": "Pixel by pixel",
+  "mapprinter.error.busy": "§c[MapPrinter] Finish the current action before loading a new image (press B)!",
+  "mapprinter.loading": "§e[MapPrinter] Loading image...",
+  "mapprinter.error.not_found": "Image not found.",
+  "mapprinter.error.invalid_format": "Invalid format.",
+  "mapprinter.ready": "§a[MapPrinter] Image ready! Press V to preview the build or B to print it!",
+  "mapprinter.error.prefix": "§c[MapPrinter] Error: %s"
+}

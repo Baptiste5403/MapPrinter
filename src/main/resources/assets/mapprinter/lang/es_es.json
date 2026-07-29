@@ -1,0 +1,19 @@
+{
+  "mapprinter.grid.active": "Cuadrícula: §aactivada",
+  "mapprinter.grid.inactive": "Cuadrícula: §cdesactivada",
+  "mapprinter.print.start": "§a[MapPrinter] Iniciando impresión...",
+  "mapprinter.print.in_progress": "§c[MapPrinter] Impresión en curso...",
+  "mapprinter.print.clearing": "§c[MapPrinter] Limpieza en curso...",
+  "mapprinter.print.finished": "§a[MapPrinter] ¡Impresión completada! Actualiza tus mapas, bloquéalos y presiona B para limpiarlo todo.",
+  "mapprinter.print.cleared": "§a[MapPrinter] ¡Construcción limpiada!",
+  "mapprinter.preview.title": "Vista previa de MapPrinter",
+  "mapprinter.preview.mode": "Modo: %s",
+  "mapprinter.preview.dithering": "Floyd-Steinberg",
+  "mapprinter.preview.pixel": "Píxel por píxel",
+  "mapprinter.error.busy": "§c[MapPrinter] ¡Termina la acción actual antes de cargar una nueva imagen (presiona B)!",
+  "mapprinter.loading": "§e[MapPrinter] Cargando imagen...",
+  "mapprinter.error.not_found": "Imagen no encontrada.",
+  "mapprinter.error.invalid_format": "Formato no válido.",
+  "mapprinter.ready": "§a[MapPrinter] ¡Imagen lista! Presiona V para ver la vista previa o B para imprimir.",
+  "mapprinter.error.prefix": "§c[MapPrinter] Error: %s"
+}

@@ -1,0 +1,31 @@
+{
+	"schemaVersion": 1,
+	"id": "mapprinter",
+	"version": "${version}",
+	"name": "MapPrinter",
+	"description": "Allows you to create custom images in Minecraft!",
+	"authors": [
+		"Baptiste5403"
+	],
+	"contact": {
+		"homepage": "https://github.com/Baptiste5403/MapPrinter",
+		"sources": "https://github.com/FabricMC/fabric-example-mod"
+	},
+	"license": "CC0-1.0",
+	"icon": "assets/mapprinter/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"client": [
+			"com.mapprinter.MapPrinterClient"
+		]
+	},
+	"mixins": [
+		"mapprinter.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.19.3",
+		"minecraft": "~1.21.11",
+		"java": ">=21",
+		"fabric-api": "*"
+	}
+}

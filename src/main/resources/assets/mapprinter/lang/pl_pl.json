@@ -1,0 +1,19 @@
+{
+  "mapprinter.grid.active": "Siatka: §awłączona",
+  "mapprinter.grid.inactive": "Siatka: §cwyłączona",
+  "mapprinter.print.start": "§a[MapPrinter] Rozpoczynanie drukowania...",
+  "mapprinter.print.in_progress": "§c[MapPrinter] Drukowanie w toku...",
+  "mapprinter.print.clearing": "§c[MapPrinter] Czyszczenie w toku...",
+  "mapprinter.print.finished": "§a[MapPrinter] Drukowanie zakończone! Zaktualizuj mapy, zablokuj je, a następnie naciśnij B, aby wszystko wyczyścić!",
+  "mapprinter.print.cleared": "§a[MapPrinter] Budowla wyczyszczona!",
+  "mapprinter.preview.title": "Podgląd MapPrinter",
+  "mapprinter.preview.mode": "Tryb: %s",
+  "mapprinter.preview.dithering": "Floyd-Steinberg",
+  "mapprinter.preview.pixel": "Piksel po pikselu",
+  "mapprinter.error.busy": "§c[MapPrinter] Zakończ bieżącą akcję przed wczytaniem nowego obrazu (naciśnij B)!",
+  "mapprinter.loading": "§e[MapPrinter] Wczytywanie obrazu...",
+  "mapprinter.error.not_found": "Nie znaleziono obrazu.",
+  "mapprinter.error.invalid_format": "Nieprawidłowy format.",
+  "mapprinter.ready": "§a[MapPrinter] Obraz gotowy! Naciśnij V, aby zobaczyć podgląd, lub B, aby wydrukować!",
+  "mapprinter.error.prefix": "§c[MapPrinter] Błąd: %s"
+}

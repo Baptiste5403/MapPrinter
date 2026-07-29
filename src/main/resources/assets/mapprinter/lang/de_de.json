@@ -1,0 +1,19 @@
+{
+  "mapprinter.grid.active": "Raster: §aaktiviert",
+  "mapprinter.grid.inactive": "Raster: §cdeaktiviert",
+  "mapprinter.print.start": "§a[MapPrinter] Drucken wird gestartet...",
+  "mapprinter.print.in_progress": "§c[MapPrinter] Druckvorgang läuft...",
+  "mapprinter.print.clearing": "§c[MapPrinter] Bereinigung läuft...",
+  "mapprinter.print.finished": "§a[MapPrinter] Drucken abgeschlossen! Aktualisiere deine Karten, sperre sie und drücke B, um alles zu löschen!",
+  "mapprinter.print.cleared": "§a[MapPrinter] Bauwerk bereinigt!",
+  "mapprinter.preview.title": "MapPrinter-Vorschau",
+  "mapprinter.preview.mode": "Modus: %s",
+  "mapprinter.preview.dithering": "Floyd-Steinberg",
+  "mapprinter.preview.pixel": "Pixel für Pixel",
+  "mapprinter.error.busy": "§c[MapPrinter] Beende die aktuelle Aktion, bevor du ein neues Bild lädst (drücke B)!",
+  "mapprinter.loading": "§e[MapPrinter] Bild wird geladen...",
+  "mapprinter.error.not_found": "Bild nicht gefunden.",
+  "mapprinter.error.invalid_format": "Ungültiges Format.",
+  "mapprinter.ready": "§a[MapPrinter] Bild bereit! Drücke V für eine Vorschau oder B zum Drucken!",
+  "mapprinter.error.prefix": "§c[MapPrinter] Fehler: %s"
+}

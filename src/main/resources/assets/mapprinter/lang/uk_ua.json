@@ -1,0 +1,19 @@
+{
+  "mapprinter.grid.active": "Сітка: §aувімкнена",
+  "mapprinter.grid.inactive": "Сітка: §cвимкнена",
+  "mapprinter.print.start": "§a[MapPrinter] Запуск друку...",
+  "mapprinter.print.in_progress": "§c[MapPrinter] Триває друк...",
+  "mapprinter.print.clearing": "§c[MapPrinter] Триває очищення...",
+  "mapprinter.print.finished": "§a[MapPrinter] Друк завершено! Оновіть карти, заблокуйте їх і натисніть B, щоб усе очистити!",
+  "mapprinter.print.cleared": "§a[MapPrinter] Будівлю очищено!",
+  "mapprinter.preview.title": "Попередній перегляд MapPrinter",
+  "mapprinter.preview.mode": "Режим: %s",
+  "mapprinter.preview.dithering": "Флойд-Стейнберг",
+  "mapprinter.preview.pixel": "Піксель за пікселем",
+  "mapprinter.error.busy": "§c[MapPrinter] Завершіть поточну дію перед завантаженням нового зображення (натисніть B)!",
+  "mapprinter.loading": "§e[MapPrinter] Завантаження зображення...",
+  "mapprinter.error.not_found": "Зображення не знайдено.",
+  "mapprinter.error.invalid_format": "Невірний формат.",
+  "mapprinter.ready": "§a[MapPrinter] Зображення готове! Натисніть V для перегляду або B для друку!",
+  "mapprinter.error.prefix": "§c[MapPrinter] Помилка: %s"
+}

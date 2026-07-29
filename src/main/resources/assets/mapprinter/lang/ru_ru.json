@@ -1,0 +1,19 @@
+{
+  "mapprinter.grid.active": "Сетка: §aвключена",
+  "mapprinter.grid.inactive": "Сетка: §cвыключена",
+  "mapprinter.print.start": "§a[MapPrinter] Запуск печати...",
+  "mapprinter.print.in_progress": "§c[MapPrinter] Идёт печать...",
+  "mapprinter.print.clearing": "§c[MapPrinter] Идёт очистка...",
+  "mapprinter.print.finished": "§a[MapPrinter] Печать завершена! Обновите карты, заблокируйте их и нажмите B, чтобы всё очистить!",
+  "mapprinter.print.cleared": "§a[MapPrinter] Постройка очищена!",
+  "mapprinter.preview.title": "Предпросмотр MapPrinter",
+  "mapprinter.preview.mode": "Режим: %s",
+  "mapprinter.preview.dithering": "Флойд-Стейнберг",
+  "mapprinter.preview.pixel": "Пиксель за пикселем",
+  "mapprinter.error.busy": "§c[MapPrinter] Завершите текущее действие перед загрузкой нового изображения (нажмите B)!",
+  "mapprinter.loading": "§e[MapPrinter] Загрузка изображения...",
+  "mapprinter.error.not_found": "Изображение не найдено.",
+  "mapprinter.error.invalid_format": "Неверный формат.",
+  "mapprinter.ready": "§a[MapPrinter] Изображение готово! Нажмите V для предпросмотра или B для печати!",
+  "mapprinter.error.prefix": "§c[MapPrinter] Ошибка: %s"
+}

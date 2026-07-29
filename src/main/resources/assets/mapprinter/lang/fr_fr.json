@@ -1,0 +1,19 @@
+{
+  "mapprinter.grid.active": "Grille : §aactivée",
+  "mapprinter.grid.inactive": "Grille : §cdésactivée",
+  "mapprinter.print.start": "§a[MapPrinter] Lancement de l'impression...",
+  "mapprinter.print.in_progress": "§c[MapPrinter] L'impression est en cours...",
+  "mapprinter.print.clearing": "§c[MapPrinter] Nettoyage en cours...",
+  "mapprinter.print.finished": "§a[MapPrinter] Impression terminée ! Mettez à jour vos cartes, verrouillez-les puis appuyez sur B pour tout effacer !",
+  "mapprinter.print.cleared": "§a[MapPrinter] Build nettoyé !",
+  "mapprinter.preview.title": "Aperçu MapPrinter",
+  "mapprinter.preview.mode": "Mode : %s",
+  "mapprinter.preview.dithering": "Floyd-Steinberg",
+  "mapprinter.preview.pixel": "Pixel par pixel",
+  "mapprinter.error.busy": "§c[MapPrinter] Terminez l'action en cours avant de charger une nouvelle image (appuyez sur la touche B) !",
+  "mapprinter.loading": "§e[MapPrinter] Chargement de l'image...",
+  "mapprinter.error.not_found": "Image introuvable.",
+  "mapprinter.error.invalid_format": "Format invalide.",
+  "mapprinter.ready": "§a[MapPrinter] Image prête ! Appuyez sur V pour prévisualiser le build ou sur B pour l'imprimer !",
+  "mapprinter.error.prefix": "§c[MapPrinter] Erreur : %s"
+}
