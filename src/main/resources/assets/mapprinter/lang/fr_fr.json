@@ -4,7 +4,8 @@
   "mapprinter.print.start": "§a[MapPrinter] Lancement de l'impression...",
   "mapprinter.print.in_progress": "§c[MapPrinter] L'impression est en cours...",
   "mapprinter.print.clearing": "§c[MapPrinter] Nettoyage en cours...",
-  "mapprinter.print.finished": "§a[MapPrinter] Impression terminée ! Mettez à jour vos cartes, verrouillez-les puis appuyez sur B pour tout effacer !",
+  "mapprinter.print.finished": "§a[MapPrinter] Génération des cartes terminée ! Verrouillez les cartes avant d'appuyer sur B pour tout effacer !",
+  "mapprinter.print.auto_mapping": "§a[MapPrinter] Téléportation et génération de la carte n°%d sur %d...",
   "mapprinter.print.cleared": "§a[MapPrinter] Build nettoyé !",
   "mapprinter.preview.title": "Aperçu MapPrinter",
   "mapprinter.preview.mode": "Mode : %s",
@@ -15,5 +16,10 @@
   "mapprinter.error.not_found": "Image introuvable.",
   "mapprinter.error.invalid_format": "Format invalide.",
   "mapprinter.ready": "§a[MapPrinter] Image prête ! Appuyez sur V pour prévisualiser le build ou sur B pour l'imprimer !",
+  "mapprinter.print.waiting_chunks_single": "§e[MapPrinter] %d commande en attente. Parcourez la zone de l'impression pour poursuivre !",
+  "mapprinter.print.waiting_chunks_plural": "§e[MapPrinter] %d commandes en attente. Parcourez la zone de l'impression pour poursuivre !",
+  "mapprinter.print.stopped": "§c[MapPrinter] Impression interrompue ! Appuyez sur B pour tout effacer.",
+  "mapprinter.print.build_complete": "§a[MapPrinter] Construction terminée ! Finalisation des blocs et préparation de la cartographie...",
+  "mapprinter.error.too_large": "§c[MapPrinter] Image trop grande ! Le nombre maximal de cartes autorisées est de 25 (exemple : 5x5).",
   "mapprinter.error.prefix": "§c[MapPrinter] Erreur : %s"
 }

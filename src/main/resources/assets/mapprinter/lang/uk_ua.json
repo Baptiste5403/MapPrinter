@@ -4,7 +4,8 @@
   "mapprinter.print.start": "§a[MapPrinter] Запуск друку...",
   "mapprinter.print.in_progress": "§c[MapPrinter] Триває друк...",
   "mapprinter.print.clearing": "§c[MapPrinter] Триває очищення...",
-  "mapprinter.print.finished": "§a[MapPrinter] Друк завершено! Оновіть карти, заблокуйте їх і натисніть B, щоб усе очистити!",
+  "mapprinter.print.finished": "§a[MapPrinter] Створення карт завершено! Заблокуйте карти перед натисканням B, щоб усе очистити!",
+  "mapprinter.print.auto_mapping": "§a[MapPrinter] Телепортація та створення карти №%d з %d...",
   "mapprinter.print.cleared": "§a[MapPrinter] Будівлю очищено!",
   "mapprinter.preview.title": "Попередній перегляд MapPrinter",
   "mapprinter.preview.mode": "Режим: %s",
@@ -15,5 +16,10 @@
   "mapprinter.error.not_found": "Зображення не знайдено.",
   "mapprinter.error.invalid_format": "Невірний формат.",
   "mapprinter.ready": "§a[MapPrinter] Зображення готове! Натисніть V для перегляду або B для друку!",
+  "mapprinter.print.waiting_chunks_single": "§e[MapPrinter] %d команда очікує. Пройдіть по зоні друку, щоб продовжити!",
+  "mapprinter.print.waiting_chunks_plural": "§e[MapPrinter] %d команд очікує. Пройдіть по зоні друку, щоб продовжити!",
+  "mapprinter.print.stopped": "§c[MapPrinter] Друк зупинено! Натисніть B, щоб очистити будівлю.",
+  "mapprinter.print.build_complete": "§a[MapPrinter] Будівництво завершено! Фіналізація блоків та підготовка картографії...",
+  "mapprinter.error.too_large": "§c[MapPrinter] Зображення занадто велике! Максимальна кількість дозволених карт — 25 (приклад: 5x5).",
   "mapprinter.error.prefix": "§c[MapPrinter] Помилка: %s"
 }

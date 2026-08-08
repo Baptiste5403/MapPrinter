@@ -4,7 +4,8 @@
   "mapprinter.print.start": "§a[MapPrinter] Iniciando impresión...",
   "mapprinter.print.in_progress": "§c[MapPrinter] Impresión en curso...",
   "mapprinter.print.clearing": "§c[MapPrinter] Limpieza en curso...",
-  "mapprinter.print.finished": "§a[MapPrinter] ¡Impresión completada! Actualiza tus mapas, bloquéalos y presiona B para limpiarlo todo.",
+  "mapprinter.print.finished": "§a[MapPrinter] ¡Generación de mapas completada! Bloquea los mapas antes de presionar B para limpiarlo todo.",
+  "mapprinter.print.auto_mapping": "§a[MapPrinter] Teletransportando y generando mapa n.º %d de %d...",
   "mapprinter.print.cleared": "§a[MapPrinter] ¡Construcción limpiada!",
   "mapprinter.preview.title": "Vista previa de MapPrinter",
   "mapprinter.preview.mode": "Modo: %s",
@@ -15,5 +16,10 @@
   "mapprinter.error.not_found": "Imagen no encontrada.",
   "mapprinter.error.invalid_format": "Formato no válido.",
   "mapprinter.ready": "§a[MapPrinter] ¡Imagen lista! Presiona V para ver la vista previa o B para imprimir.",
+  "mapprinter.print.waiting_chunks_single": "§e[MapPrinter] %d comando pendiente. ¡Recorre la zona de impresión para continuar!",
+  "mapprinter.print.waiting_chunks_plural": "§e[MapPrinter] %d comandos pendientes. ¡Recorre la zona de impresión para continuar!",
+  "mapprinter.print.stopped": "§c[MapPrinter] ¡Impresión interrumpida! Presiona B para limpiar la construcción.",
+  "mapprinter.print.build_complete": "§a[MapPrinter] ¡Construcción completada! Finalizando bloques y preparando cartografía...",
+  "mapprinter.error.too_large": "§c[MapPrinter] ¡Imagen demasiado grande! El número máximo de mapas permitidos es 25 (ejemplo: 5x5).",
   "mapprinter.error.prefix": "§c[MapPrinter] Error: %s"
 }

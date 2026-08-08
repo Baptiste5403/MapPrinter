@@ -131,7 +131,8 @@ public class BlockPalette {
   }
 
   // Algorithme de tramage Floyd-Steinberg
-  // Cette fonction transforme l'image entière en appliquant une diffusion d'erreur
+  // Cette fonction transforme l'image entière en appliquant une diffusion
+  // d'erreur
   public static BlockState[][] convertImageWithDithering(BufferedImage image) {
     int width = image.getWidth();
     int height = image.getHeight();
@@ -154,7 +155,8 @@ public class BlockPalette {
         resultBlocks[x][y] = bestMatch.getKey();
         Color newColor = bestMatch.getValue();
 
-        // Calcul de l'erreur (différence entre la couleur voulue et la couleur réelle du bloc)
+        // Calcul de l'erreur (différence entre la couleur voulue et la couleur réelle
+        // du bloc)
         int errR = oldColor.getRed() - newColor.getRed();
         int errG = oldColor.getGreen() - newColor.getGreen();
         int errB = oldColor.getBlue() - newColor.getBlue();
@@ -166,8 +168,7 @@ public class BlockPalette {
         }
         // Pixel en bas à gauche (3/16)
         if (x - 1 >= 0 && y + 1 < height) {
-          mutablePixels[x - 1][y + 1] =
-              addError(mutablePixels[x - 1][y + 1], errR, errG, errB, 3.0 / 16.0);
+          mutablePixels[x - 1][y + 1] = addError(mutablePixels[x - 1][y + 1], errR, errG, errB, 3.0 / 16.0);
         }
         // Pixel en bas (5/16)
         if (y + 1 < height) {
@@ -175,8 +176,7 @@ public class BlockPalette {
         }
         // Pixel en bas à droite (1/16)
         if (x + 1 < width && y + 1 < height) {
-          mutablePixels[x + 1][y + 1] =
-              addError(mutablePixels[x + 1][y + 1], errR, errG, errB, 1.0 / 16.0);
+          mutablePixels[x + 1][y + 1] = addError(mutablePixels[x + 1][y + 1], errR, errG, errB, 1.0 / 16.0);
         }
       }
     }

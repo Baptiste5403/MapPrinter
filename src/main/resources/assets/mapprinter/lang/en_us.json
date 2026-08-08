@@ -4,7 +4,8 @@
   "mapprinter.print.start": "§a[MapPrinter] Starting printing...",
   "mapprinter.print.in_progress": "§c[MapPrinter] Printing is in progress...",
   "mapprinter.print.clearing": "§c[MapPrinter] Clearing in progress...",
-  "mapprinter.print.finished": "§a[MapPrinter] Printing complete! Update your maps, lock them, then press B to clear everything!",
+  "mapprinter.print.finished": "§a[MapPrinter] Map generation complete! Lock the maps before pressing B to clear everything!",
+  "mapprinter.print.auto_mapping": "§a[MapPrinter] Teleporting and generating map #%d of %d...",
   "mapprinter.print.cleared": "§a[MapPrinter] Build cleared!",
   "mapprinter.preview.title": "MapPrinter preview",
   "mapprinter.preview.mode": "Mode: %s",
@@ -15,5 +16,10 @@
   "mapprinter.error.not_found": "Image not found.",
   "mapprinter.error.invalid_format": "Invalid format.",
   "mapprinter.ready": "§a[MapPrinter] Image ready! Press V to preview the build or B to print it!",
+  "mapprinter.print.waiting_chunks_single": "§e[MapPrinter] %d command pending. Walk through the print area to continue!",
+  "mapprinter.print.waiting_chunks_plural": "§e[MapPrinter] %d commands pending. Walk through the print area to continue!",
+  "mapprinter.print.stopped": "§c[MapPrinter] Printing stopped! Press B to clear the build.",
+  "mapprinter.print.build_complete": "§a[MapPrinter] Build complete! Finalizing block placements and preparing auto-mapping...",
+  "mapprinter.error.too_large": "§c[MapPrinter] Image too large! The maximum number of allowed maps is 25 (example: 5x5).",
   "mapprinter.error.prefix": "§c[MapPrinter] Error: %s"
 }

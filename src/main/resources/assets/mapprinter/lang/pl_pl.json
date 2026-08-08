@@ -4,7 +4,8 @@
   "mapprinter.print.start": "§a[MapPrinter] Rozpoczynanie drukowania...",
   "mapprinter.print.in_progress": "§c[MapPrinter] Drukowanie w toku...",
   "mapprinter.print.clearing": "§c[MapPrinter] Czyszczenie w toku...",
-  "mapprinter.print.finished": "§a[MapPrinter] Drukowanie zakończone! Zaktualizuj mapy, zablokuj je, a następnie naciśnij B, aby wszystko wyczyścić!",
+  "mapprinter.print.finished": "§a[MapPrinter] Generowanie map zakończone! Zablokuj mapy przed naciśnięciem B, aby wszystko wyczyścić!",
+  "mapprinter.print.auto_mapping": "§a[MapPrinter] Teleportacja i generowanie mapy nr %d z %d...",
   "mapprinter.print.cleared": "§a[MapPrinter] Budowla wyczyszczona!",
   "mapprinter.preview.title": "Podgląd MapPrinter",
   "mapprinter.preview.mode": "Tryb: %s",
@@ -15,5 +16,10 @@
   "mapprinter.error.not_found": "Nie znaleziono obrazu.",
   "mapprinter.error.invalid_format": "Nieprawidłowy format.",
   "mapprinter.ready": "§a[MapPrinter] Obraz gotowy! Naciśnij V, aby zobaczyć podgląd, lub B, aby wydrukować!",
+  "mapprinter.print.waiting_chunks_single": "§e[MapPrinter] %d polecenie oczekujące. Przejdź przez obszar drukowania, aby kontynuować!",
+  "mapprinter.print.waiting_chunks_plural": "§e[MapPrinter] %d poleceń oczekujących. Przejdź przez obszar drukowania, aby kontynuować!",
+  "mapprinter.print.stopped": "§c[MapPrinter] Drukowanie przerwane! Naciśnij B, aby wyczyścić budowlę.",
+  "mapprinter.print.build_complete": "§a[MapPrinter] Budowa zakończona! Finalizowanie bloków i przygotowywanie kartografii...",
+  "mapprinter.error.too_large": "§c[MapPrinter] Obraz jest za duży! Maksymalna liczba dozwolonych map to 25 (przykład: 5x5).",
   "mapprinter.error.prefix": "§c[MapPrinter] Błąd: %s"
 }

@@ -58,14 +58,14 @@ public class Previsualisation {
   public void generatePreviewRects() {
     previewRects.clear();
     BlockState[][] activeGrid = getActiveGrid();
-    if (activeGrid == null) return;
+    if (activeGrid == null)
+      return;
 
     int imgW = activeGrid.length;
     int imgH = activeGrid[0].length;
 
     int MAX_PREVIEW_DIM = 75;
-    float scale =
-        Math.max(1.0f, Math.max((float) imgW / MAX_PREVIEW_DIM, (float) imgH / MAX_PREVIEW_DIM));
+    float scale = Math.max(1.0f, Math.max((float) imgW / MAX_PREVIEW_DIM, (float) imgH / MAX_PREVIEW_DIM));
 
     previewDrawW = (int) Math.ceil(imgW / scale);
     previewDrawH = (int) Math.ceil(imgH / scale);
@@ -121,32 +121,32 @@ public class Previsualisation {
     protected void init() {
       this.addRenderableWidget(
           net.minecraft.client.gui.components.Button.builder(
+              Component.translatable(
+                  "mapprinter.preview.mode",
                   Component.translatable(
-                      "mapprinter.preview.mode",
-                      Component.translatable(
-                          useDithering
-                              ? "mapprinter.preview.dithering"
-                              : "mapprinter.preview.pixel")),
-                  button -> {
-                    useDithering = !useDithering;
-                    button.setMessage(
+                      useDithering
+                          ? "mapprinter.preview.dithering"
+                          : "mapprinter.preview.pixel")),
+              button -> {
+                useDithering = !useDithering;
+                button.setMessage(
+                    Component.translatable(
+                        "mapprinter.preview.mode",
                         Component.translatable(
-                            "mapprinter.preview.mode",
-                            Component.translatable(
-                                useDithering
-                                    ? "mapprinter.preview.dithering"
-                                    : "mapprinter.preview.pixel")));
-                    generatePreviewRects();
-                  })
+                            useDithering
+                                ? "mapprinter.preview.dithering"
+                                : "mapprinter.preview.pixel")));
+                generatePreviewRects();
+              })
               .bounds(10, 10, 180, 20)
               .build());
 
       this.addRenderableWidget(
           net.minecraft.client.gui.components.Button.builder(
-                  Component.literal("X"),
-                  button -> {
-                    this.minecraft.setScreen(null);
-                  })
+              Component.literal("X"),
+              button -> {
+                this.minecraft.setScreen(null);
+              })
               .bounds(this.width - 30, 10, 20, 20)
               .build());
     }
@@ -156,10 +156,9 @@ public class Previsualisation {
       graphics.fill(0, 0, this.width, this.height, 0xDD000000);
 
       if (!previewRects.isEmpty() && previewDrawW > 0 && previewDrawH > 0) {
-        float uiScale =
-            Math.min(
-                (float) (this.width - 40) / previewDrawW,
-                (float) (this.height - 60) / previewDrawH);
+        float uiScale = Math.min(
+            (float) (this.width - 40) / previewDrawW,
+            (float) (this.height - 60) / previewDrawH);
         int startX = (this.width - (int) (previewDrawW * uiScale)) / 2;
         int startY = (this.height - (int) (previewDrawH * uiScale)) / 2 + 15;
 
