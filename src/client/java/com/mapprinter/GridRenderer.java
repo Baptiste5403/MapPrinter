@@ -70,8 +70,4 @@ public class GridRenderer {
     }
     savedBlocks.clear();
   }
-
-  public boolean isGridActive() {
-    return isGridActive;
-  }
 }

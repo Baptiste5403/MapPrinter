@@ -35,9 +35,6 @@ public class AutoMapHandler {
       // Vider l'inventaire du joueur
       client.player.connection.sendCommand("clear @s");
 
-      // Sélectionner immédiatement le slot 0
-      InventoryHelper.setSelectedHotbarSlot(client, 0);
-
       // Donner la table de cartographie, les cadres, les vitres et les cartes vierges
       client.player.connection.sendCommand("give @s cartography_table");
       client.player.connection.sendCommand("give @s item_frame " + autoMapTotalCount);
@@ -63,8 +60,8 @@ public class AutoMapHandler {
     }
 
     if (autoMapCurrentIndex >= autoMapTotalCount) {
-      client.player.displayClientMessage(
-          Component.translatable("mapprinter.print.finished"), false);
+      InventoryHelper.setSelectedHotbarSlot(client, 0);
+      client.player.displayClientMessage(Component.translatable("mapprinter.print.finished"), false);
       return true;
     }
 
@@ -72,37 +69,38 @@ public class AutoMapHandler {
     int cy = autoMapCurrentIndex / totalMapsX;
     int centerX = baseWorldStartX + (cx * 128) + 64;
     int centerZ = baseWorldStartZ + (cy * 128) + 64;
-    int tpY = 321;
+    int tpY = 320;
 
     if (autoMapSubStep == 0) {
       // Téléportation au centre du chunk de la partie de l'image
-      client.player.connection.sendCommand("tp @s " + centerX + " " + tpY + " " + centerZ);
+      client.player.connection.sendCommand("tp @s " + centerX + " " + tpY + " " + centerZ + " 0 90");
       client.player.displayClientMessage(
           Component.translatable(
               "mapprinter.print.auto_mapping", (autoMapCurrentIndex + 1), autoMapTotalCount)
               .withStyle(ChatFormatting.GREEN),
           false);
+      InventoryHelper.setSelectedHotbarSlot(client, 3);
       autoMapSubStep = 1;
       autoMapTickDelay = 30;
     } else if (autoMapSubStep == 1) {
-      // Équiper la carte vierge et faire clic droit
       InventoryHelper.setSelectedHotbarSlot(client, 3);
       if (client.gameMode != null) {
         client.gameMode.useItem(client.player, InteractionHand.MAIN_HAND);
+        client.player.swing(InteractionHand.MAIN_HAND);
       }
       autoMapSubStep = 2;
-      autoMapTickDelay = 12;
+      autoMapTickDelay = 15;
     } else if (autoMapSubStep == 2) {
-      // Équiper la nouvelle carte et la regarder pendant 1.5s
       InventoryHelper.setSelectedHotbarSlot(client, 4);
       autoMapSubStep = 3;
-      autoMapTickDelay = 30;
+      autoMapTickDelay = 40;
     } else if (autoMapSubStep == 3) {
-      // Déplacer la carte créée vers l'inventaire principal
-      InventoryHelper.shiftClickHotbarSlot(client, 4);
+      client.player.connection
+          .sendCommand("item replace entity @s container." + (9 + autoMapCurrentIndex) + " from entity @s container.4");
+      client.player.connection.sendCommand("item replace entity @s container.4 with air");
       autoMapSubStep = 0;
       autoMapCurrentIndex++;
-      autoMapTickDelay = 10;
+      autoMapTickDelay = 15;
     }
 
     return false;

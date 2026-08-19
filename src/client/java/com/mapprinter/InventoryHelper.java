@@ -1,10 +1,12 @@
 package com.mapprinter;
 
 import java.lang.reflect.Field;
+import java.lang.reflect.Modifier;
 import net.minecraft.client.Minecraft;
 import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.contents.TranslatableContents;
+import net.minecraft.network.protocol.game.ServerboundSetCarriedItemPacket;
 import net.minecraft.world.inventory.ClickType;
 
 public class InventoryHelper {
@@ -27,13 +29,21 @@ public class InventoryHelper {
       return;
     try {
       if (INVENTORY_SELECTED_FIELD == null) {
-        INVENTORY_SELECTED_FIELD = net.minecraft.world.entity.player.Inventory.class.getDeclaredField("selected");
-        INVENTORY_SELECTED_FIELD.setAccessible(true);
+        for (Field f : net.minecraft.world.entity.player.Inventory.class.getDeclaredFields()) {
+          if (!Modifier.isStatic(f.getModifiers()) && f.getType() == int.class) {
+            f.setAccessible(true);
+            INVENTORY_SELECTED_FIELD = f;
+            break;
+          }
+        }
       }
-      INVENTORY_SELECTED_FIELD.setInt(client.player.getInventory(), slot);
-    } catch (Exception e) {
-      client.player.getInventory().pickSlot(slot);
+      if (INVENTORY_SELECTED_FIELD != null) {
+        INVENTORY_SELECTED_FIELD.setInt(client.player.getInventory(), slot);
+      }
+    } catch (Exception ignored) {
     }
+    if (client.player.connection != null)
+      client.player.connection.send(new ServerboundSetCarriedItemPacket(slot));
   }
 
   public static boolean isUnloadedOrFailedMessage(Component message) {

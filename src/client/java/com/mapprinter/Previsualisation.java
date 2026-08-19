@@ -35,14 +35,6 @@ public class Previsualisation {
     generatePreviewRects();
   }
 
-  public boolean hasGrids() {
-    return gridDithered != null && gridPixelByPixel != null;
-  }
-
-  public boolean isUseDithering() {
-    return useDithering;
-  }
-
   public BlockState[][] getActiveGrid() {
     return useDithering ? gridDithered : gridPixelByPixel;
   }

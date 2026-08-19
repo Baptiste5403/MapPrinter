@@ -41,7 +41,7 @@
 
 MapPrinter is a Minecraft client-side mod that allows players to quickly and easily create custom images in item frames in-game. It is particularly useful for servers where players have Operator (OP) permissions but do not have direct access to internal server files to manipulate NBT files.
 
-> ⚠️ **Operator (OP) rights are required** on the server to use this mod, as it relies on commands to print the image block-by-block.
+> ⚠️ **Operator (OP) rights are required** on a server to use this mod, as it relies on commands to print the image block-by-block.
 
 ---
 
@@ -104,12 +104,12 @@ Once the building structure is finished:
 
 MapPrinter automatically:
 1. Clears your inventory and gives you the exact required items in your hotbar:
-   - Slot 1: **Cartography Table** (1)
-   - Slot 2: **Item Frames** (count = number of maps)
-   - Slot 3: **Glass Panes** (count = number of maps)
-   - Slot 4: **Empty Maps** (count = number of maps)
+   - Slot 0: **Cartography Table** (1)
+   - Slot 1: **Item Frames** (count = number of maps)
+   - Slot 2: **Glass Panes** (count = number of maps)
+   - Slot 3: **Empty Maps** (count = number of maps)
 2. Teleports you sequentially to the center of each map section.
-3. Activates the empty map, holds it in hand to discover 100% of the terrain, and automatically shift-clicks the generated map into your main inventory.
+3. Activates the empty map, holds it in hand to discover 100% of the terrain, and automatically moves the generated map into your main inventory.
 
 <p align="center">
   <img src="src/main/resources/assets/mapprinter/images/2026-08-08_22.23.09.png"/>

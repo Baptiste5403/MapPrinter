@@ -1,11 +1,9 @@
 package com.mapprinter;
 
 import com.mojang.blaze3d.platform.InputConstants;
-import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.LinkedList;
-import java.util.List;
 import java.util.Map;
 import java.util.Queue;
 import java.util.concurrent.CompletableFuture;
@@ -46,22 +44,13 @@ public class PrintManager {
 
   private final Queue<PrintCommand> commandQueue = new LinkedList<>();
   private final Queue<PrintCommand> pendingRetryQueue = new LinkedList<>();
-  private final List<PrintCommand> lastSentCommandsThisTick = new ArrayList<>();
+  private PrintCommand lastSentCommand = null;
   private long lastNotificationTime = 0;
-  private int commandsPerTick = 20;
+  private int commandsPerTick = 10;
 
   private boolean wasBKeyDown = false;
   private boolean wasVKeyDown = false;
   private int buildToMapDelay = 0;
-  private boolean hasTeleportedToBuildStart = false;
-
-  public PrintState getCurrentState() {
-    return currentState;
-  }
-
-  public Previsualisation getPrevisualisation() {
-    return previsualisation;
-  }
 
   public boolean handleChatError(Component message) {
     if (message != null
@@ -69,9 +58,9 @@ public class PrintManager {
             || currentState == PrintState.CLEARING
             || currentState == PrintState.AUTO_MAPPING)) {
       if (InventoryHelper.isUnloadedOrFailedMessage(message)) {
-        if (!lastSentCommandsThisTick.isEmpty()) {
-          pendingRetryQueue.addAll(lastSentCommandsThisTick);
-          lastSentCommandsThisTick.clear();
+        if (lastSentCommand != null) {
+          pendingRetryQueue.add(lastSentCommand);
+          lastSentCommand = null;
         }
         return true;
       }
@@ -83,13 +72,12 @@ public class PrintManager {
     currentState = PrintState.IDLE;
     commandQueue.clear();
     pendingRetryQueue.clear();
-    lastSentCommandsThisTick.clear();
+    lastSentCommand = null;
     previsualisation.clear();
     gridDithered = null;
     gridPixelByPixel = null;
     targetDimension = null;
     targetConnection = null;
-    hasTeleportedToBuildStart = false;
     autoMapHandler.reset();
   }
 
@@ -111,7 +99,9 @@ public class PrintManager {
 
     if (client.player == null || client.level == null)
       return;
-    if (client.screen != null && !(client.screen instanceof Previsualisation.PreviewScreen))
+    if (client.screen != null
+        && !(client.screen instanceof Previsualisation.PreviewScreen)
+        && !(client.screen instanceof net.minecraft.client.gui.screens.inventory.InventoryScreen))
       return;
 
     // Touche V : prévisualisation
@@ -129,7 +119,8 @@ public class PrintManager {
 
     // Touche B : action principale
     boolean isBKeyDown = InputConstants.isKeyDown(client.getWindow(), GLFW.GLFW_KEY_B);
-    if (isBKeyDown && !wasBKeyDown && client.screen == null) {
+    if (isBKeyDown && !wasBKeyDown && (client.screen == null
+        || client.screen instanceof net.minecraft.client.gui.screens.inventory.InventoryScreen)) {
       if (currentState == PrintState.READY_TO_PRINT) {
         currentState = PrintState.BUILDING;
         client.player.displayClientMessage(
@@ -140,7 +131,7 @@ public class PrintManager {
       } else if (currentState == PrintState.BUILDING || currentState == PrintState.AUTO_MAPPING) {
         commandQueue.clear();
         pendingRetryQueue.clear();
-        lastSentCommandsThisTick.clear();
+        lastSentCommand = null;
         currentState = PrintState.WAITING_FOR_CLEAR;
         client.player.displayClientMessage(
             Component.translatable("mapprinter.print.stopped"), false);
@@ -152,7 +143,8 @@ public class PrintManager {
     wasBKeyDown = isBKeyDown;
 
     // Attente post-construction
-    if (currentState == PrintState.WAITING_BEFORE_MAPPING && client.screen == null) {
+    if (currentState == PrintState.WAITING_BEFORE_MAPPING && (client.screen == null
+        || client.screen instanceof net.minecraft.client.gui.screens.inventory.InventoryScreen)) {
       if (buildToMapDelay > 0) {
         buildToMapDelay--;
         return;
@@ -163,7 +155,9 @@ public class PrintManager {
     }
 
     // Auto-mapping
-    if (currentState == PrintState.AUTO_MAPPING && client.screen == null) {
+    if (currentState == PrintState.AUTO_MAPPING
+        && (client.screen == null
+            || client.screen instanceof net.minecraft.client.gui.screens.inventory.InventoryScreen)) {
       if (autoMapHandler.handleTick(client)) {
         currentState = PrintState.WAITING_FOR_CLEAR;
       }
@@ -185,19 +179,12 @@ public class PrintManager {
         }
       }
 
-      lastSentCommandsThisTick.clear();
       for (int i = 0; i < commandsPerTick && !commandQueue.isEmpty(); i++) {
         PrintCommand cmd = commandQueue.peek();
         if (cmd.isLoaded(client.level, chunkCache)) {
           commandQueue.poll();
-          client.player.connection.sendCommand(cmd.getCommand());
-          lastSentCommandsThisTick.add(cmd);
-
-          if (currentState == PrintState.BUILDING && !hasTeleportedToBuildStart) {
-            hasTeleportedToBuildStart = true;
-            client.player.connection.sendCommand(
-                "tp @s " + baseWorldStartX + " 320 " + baseWorldStartZ + " -45 0");
-          }
+          client.player.connection.sendCommand(cmd.command);
+          lastSentCommand = cmd;
         } else {
           commandQueue.poll();
           pendingRetryQueue.add(cmd);
@@ -244,7 +231,7 @@ public class PrintManager {
       return;
     }
 
-    this.commandsPerTick = tick;
+    this.commandsPerTick = Math.min(tick, 10);
 
     double playerX = client.player.getX();
     double playerZ = client.player.getZ();
@@ -266,7 +253,7 @@ public class PrintManager {
             this.totalMapsY = height;
             this.commandQueue.clear();
             this.pendingRetryQueue.clear();
-            this.lastSentCommandsThisTick.clear();
+            this.lastSentCommand = null;
 
             client.execute(
                 () -> {
@@ -304,8 +291,10 @@ public class PrintManager {
     }
     if (client.player != null) {
       this.targetConnection = client.player.connection;
+      String playerName = client.player.getScoreboardName();
+      client.player.connection
+          .sendCommand("tp " + playerName + " " + baseWorldStartX + " 320 " + baseWorldStartZ + " -45 0");
     }
-    this.hasTeleportedToBuildStart = false;
 
     commandQueue.addAll(
         PrintCommandGenerator.generateBuildCommands(
